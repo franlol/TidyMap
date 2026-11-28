@@ -31,8 +31,10 @@ local function Plate(t)
     t.bgColor = t.bgColor or C(0.05, 0.05, 0.06, 0.9)
     return t
 end
-local function Icon(angle, dist)
-    return Plate({ mode = "show", angle = angle, dist = dist, look = "flat", size = 100 })
+local function Icon(angle, dist, plate)
+    local t = plate or {}
+    t.mode, t.angle, t.dist, t.look, t.size = "show", angle, dist, "flat", 100
+    return Plate(t)
 end
 local function Text(size, t)
     t.font = LibStub("LibFlatyUI-1.0").Media("font", "Flaty: Inter")
@@ -70,7 +72,9 @@ ns.defaults = {
         tracking = Icon(138, 0),
         mail = Icon(162, 0),
         compartment = Icon(20, 0),
-        daynight = Icon(64, 0),
+        -- the sun / moon is round and smaller than its frame: a round plate
+        -- that hugs it
+        daynight = Icon(64, 0, { mapCorners = false, corners = 100, pad = -3 }),
         coords = Icon(270, -14),
     },
     -- each text of the map (Blizzard's zone, clock and coordinates): font,
