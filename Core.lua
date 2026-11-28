@@ -74,7 +74,7 @@ ns.defaults = {
         compartment = Icon(20, 0),
         -- the sun / moon is round and smaller than its frame: a round plate
         -- that hugs it
-        daynight = Icon(64, 0, { mapCorners = false, corners = 100, pad = -3 }),
+        daynight = Icon(64, 0, { mapCorners = false, corners = 100, pad = -5, edge = 1 }),
         coords = Icon(270, -14),
     },
     -- each text of the map (Blizzard's zone, clock and coordinates): font,
