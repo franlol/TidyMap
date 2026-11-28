@@ -56,8 +56,6 @@ ns.ELEMENTS = {
         frame = function() return AddonCompartmentFrame end },
     { key = "daynight", name = "Day / night",
         frame = function() return MinimapCluster.DielFrame end,
-        -- the sun / moon is smaller than the ring that sizes the frame
-        plateFit = function(f) return f.Background end,
         decor = DielRing },
     { key = "coords", name = "Coordinates",
         frame = function() return MinimapCluster.MinimapContainer.PlayerCoords end,
