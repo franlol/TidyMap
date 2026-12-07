@@ -8,6 +8,8 @@
 -- The first time, they are taken from where Edit Mode had it, so nothing
 -- jumps. Blizzard's icons follow the map (Elements.lua places them on its
 -- edge). Turned off, the map goes back into Blizzard's container.
+-- While the map is out, the group itself takes no mouse: its empty box
+-- would block the buffs under it.
 --
 -- "Move map" (header): a box over the map, like Sigil's frames. Drag it
 -- (snaps to the grid and the screen center; Shift moves freely), wheel to
@@ -35,11 +37,12 @@ local function SaveHome()
     local points = {}
     for i = 1, Minimap:GetNumPoints() do points[i] = { Minimap:GetPoint(i) } end
     home = { parent = Minimap:GetParent(), points = points, scale = Minimap:GetScale(),
-        level = Minimap:GetFrameLevel() }
+        level = Minimap:GetFrameLevel(), clusterMouse = MinimapCluster:IsMouseEnabled() }
 end
 
 local function GoHome()
     if not inHolder then return end
+    MinimapCluster:EnableMouse(home.clusterMouse)
     Minimap:SetParent(home.parent)
     Minimap:ClearAllPoints()
     for _, p in ipairs(home.points) do Minimap:SetPoint(unpack(p)) end
@@ -98,6 +101,9 @@ local function Apply()
         Minimap:SetPoint("CENTER", holder, "CENTER")
         Minimap:SetScale(home.scale)
         Minimap:SetFrameLevel(math.max(home.level, holder:GetFrameLevel() + 1))
+        -- Blizzard's group keeps its mouse box where the map used to be:
+        -- with the map gone, it only blocks what sits there (buffs)
+        MinimapCluster:EnableMouse(false)
         inHolder = true
     end
     Place()
