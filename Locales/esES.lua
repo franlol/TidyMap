@@ -104,6 +104,20 @@ ns.translations.esES = {
     ["Day / night"] = "Día / noche",
 
     ["Coordinates"] = "Coordenadas",
+    ["Performance"] = "Rendimiento",
+
+    -- Frame rate / latency text
+    ["Values"] = "Valores",
+    ["Frame rate"] = "FPS",
+    ["Latency"] = "Latencia",
+    ["World"] = "Mundo",
+    ["Home"] = "Local",
+    ["Color by quality"] = "Color según calidad",
+    ["Labels"] = "Etiquetas",
+    ["Label color"] = "Color de las etiquetas",
+    ["Separator"] = "Separador",
+    ["Separator color"] = "Color del separador",
+    ["Update every"] = "Actualizar cada",
 
     -- Texts
     ["Texts"] = "Textos",

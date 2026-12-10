@@ -1,6 +1,7 @@
 -------------------------------------------------------------------------------
 -- TidyMap - Blizzard's icons around the minimap (zone, clock, calendar,
--- tracking, mail, addon menu, day / night, coordinates)
+-- tracking, mail, addon menu, day / night, coordinates), and TidyMap's own
+-- frame rate / latency text placed the same way
 --
 -- Each one sits on the edge of the map's shape, at an angle, and is shown,
 -- shown on hover or hidden. Plain frame calls only: SetPoint to place them,
@@ -60,6 +61,12 @@ ns.ELEMENTS = {
     { key = "coords", name = "Coordinates",
         frame = function() return MinimapCluster.MinimapContainer.PlayerCoords end,
         text = function(f) return f.CoordText end },
+    -- TidyMap's own (Performance.lua): shown only while TidyMap is on, its
+    -- text rewritten after a new font (its size follows the text)
+    { key = "perf", name = "Performance", own = true,
+        frame = function() return ns.perfFrame end,
+        text = function(f) return f.Text end,
+        refresh = function() ns.UpdatePerformance() end },
 }
 local BY_KEY = {}
 for _, e in ipairs(ns.ELEMENTS) do BY_KEY[e.key] = e end
@@ -327,9 +334,12 @@ local function ApplyOne(e)
         Place(e, f)
         Paint(e, f)
         StyleText(e, f, true)
+        if e.own then f:Show() end
+        if e.refresh then e.refresh() end
         Decor(e, f, s.look ~= "flat")
         PaintPlate(e, f, s.look == "flat")
     else
+        if e.own then f:Hide() end
         Restore(f)
         SetMouse(e, f, true)
         StyleText(e, f, false)

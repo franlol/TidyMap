@@ -6,6 +6,7 @@
 --              coordinates too): place (also by dragging them on the map)
 --              and look
 --   Texts    : each text's font, size, outline, shadow, color and place
+--              (frame rate / latency: its values and colors too)
 --   Addons   : other addons' minimap buttons: flat look, into the addon menu
 --   Visibility: Clean mode, each part shown / on hover / hidden, the whole
 --              map by situation
@@ -177,11 +178,14 @@ local function BuildIcons(container)
         function() return C_CVar.GetCVarBool("coordsByTenths") and "1" or "0" end,
         function(v) C_CVar.SetCVar("coordsByTenths", v) end,
         { enableIf = Both(placed, function() return ns.selected == "coords" end) }))
-    card:Add(UI.Segmented(card, L["Look"], { { "flat", L["Flat"] }, { "blizzard", "Blizzard" } },
-        function() return Sel().look end, function(v)
-            Sel().look = v
-            ApplySel()
-        end, { enableIf = placed }))
+    -- TidyMap's own text has no Blizzard art: flat or nothing
+    for _, own in ipairs({ false, true }) do
+        card:Add(UI.Segmented(card, L["Look"], { { "flat", L["Flat"] }, { "blizzard", own and L["None"] or "Blizzard" } },
+            function() return Sel().look end, function(v)
+                Sel().look = v
+                ApplySel()
+            end, { enableIf = placed, showIf = function() return (ns.selected == "perf") == own end }))
+    end
     card:Add(UI.Slider(card, L["Size"], 50, 200, 5, function() return Sel().size end, function(v)
         Sel().size = v
         ApplySel()
@@ -238,7 +242,8 @@ local function BuildIcons(container)
 end
 
 -------------------------------------------------------------------------------
--- Texts: every text of the map (Blizzard's zone, clock and coordinates)
+-- Texts: every text of the map (Blizzard's zone, clock and coordinates,
+-- TidyMap's frame rate / latency)
 -- with its whole look: font, size, outline, shadow (color, offset) and
 -- color, and its background (the same plate as on the Icons page).
 -------------------------------------------------------------------------------
@@ -247,6 +252,27 @@ local OUTLINES = function()
 end
 local STYLE_KEYS = { "font", "outline", "shadow", "shadowX", "shadowY" }
 local PLATE_KEYS = { "look", "pad", "mapCorners", "corners", "edge", "mapColor", "edgeColor", "bgColor" }
+local TEXT_KEYS = { "zone", "clock", "coords", "perf" }
+
+-- The frame rate text: which values, labels, quality colors, separator,
+-- update rate
+local function PerfRows(card, C, Get, Set, shown)
+    card:Add(UI.Heading(card, L["Values"]))
+    card:Add(UI.Check(card, L["Frame rate"], Get("fps"), Set("fps"), { enableIf = shown }))
+    card:Add(UI.Check(card, L["Latency"], Get("ms"), Set("ms"), { enableIf = shown }))
+    card:Add(UI.Segmented(card, L["Latency"], { { "world", L["World"] }, { "home", L["Home"] } },
+        Get("latency"), Set("latency"), { sub = true, enableIf = Both(shown, function() return C().ms end) }))
+    card:Add(UI.Check(card, L["Color by quality"], Get("quality"), Set("quality"), { enableIf = shown }))
+    card:Add(UI.Check(card, L["Labels"], Get("labels"), Set("labels"), { enableIf = shown }))
+    card:Add(UI.Swatch(card, L["Label color"], function() return C().labelColor end, Apply,
+        { sub = true, enableIf = Both(shown, function() return C().labels end) }))
+    local both = Both(shown, function() return C().fps and C().ms end)
+    card:Add(UI.Input(card, L["Separator"], Get("separator"), Set("separator"), { enableIf = both }))
+    card:Add(UI.Swatch(card, L["Separator color"], function() return C().sepColor end, Apply,
+        { sub = true, enableIf = both }))
+    card:Add(UI.Slider(card, L["Update every"], 0.5, 5, 0.5, Get("interval"), Set("interval"),
+        { format = function(v) return ("%.1f s"):format(v) end, enableIf = shown }))
+end
 
 local function TextCard(page, col, key, title)
     local function C() return ns.P.texts[key] end
@@ -276,6 +302,7 @@ local function TextCard(page, col, key, title)
         card:Add(UI.Swatch(card, L["Text color"], function() return C().color end, Apply,
             { alpha = true, enableIf = shown }))
     end
+    if key == "perf" then PerfRows(card, C, Get, Set, shown) end
 
     -- where it sits (the same settings as on the Icons page)
     local function E() return ns.P.elements[key] end
@@ -285,7 +312,7 @@ local function TextCard(page, col, key, title)
     -- its background: the icon's flat plate (the same settings as on the
     -- Icons page), or Blizzard's own art
     card:Add(UI.Heading(card, L["Background"]))
-    card:Add(UI.Segmented(card, L["Look"], { { "flat", L["Flat"] }, { "blizzard", "Blizzard" } },
+    card:Add(UI.Segmented(card, L["Look"], { { "flat", L["Flat"] }, { "blizzard", key == "perf" and L["None"] or "Blizzard" } },
         function() return E().look end, function(v)
             E().look = v
             ns.ApplyElement(key)
@@ -295,7 +322,7 @@ local function TextCard(page, col, key, title)
     -- font, outline and shadow to the other texts (they keep size and color)
     card:Add(UI.Buttons(card, {
         { L["Use this style for all texts"], function()
-            for _, other in ipairs({ "zone", "clock", "coords" }) do
+            for _, other in ipairs(TEXT_KEYS) do
                 local t = ns.P.texts[other]
                 if other ~= key then
                     for _, k in ipairs(STYLE_KEYS) do t[k] = C()[k] end
@@ -324,6 +351,7 @@ local function BuildTexts(container)
     TextCard(page, 1, "zone", L["Zone"])
     TextCard(page, 2, "clock", L["Clock"])
     TextCard(page, 1, "coords", L["Coordinates"])
+    TextCard(page, 2, "perf", L["Performance"])
     page:Layout()
 end
 

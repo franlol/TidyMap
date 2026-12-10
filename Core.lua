@@ -76,6 +76,8 @@ ns.defaults = {
         -- that hugs it
         daynight = Icon(64, 0, { mapCorners = false, corners = 100, pad = -5, edge = 1 }),
         coords = Icon(270, -14),
+        -- frame rate and latency: under the clock, no plate
+        perf = Icon(270, 0, { point = "BOTTOM", x = 0, y = -32 }),
     },
     -- each text of the map (Blizzard's zone, clock and coordinates): font,
     -- size, outline, shadow (its color and offset) and color (the zone can
@@ -84,6 +86,12 @@ ns.defaults = {
         zone = Text(12, { pvp = true, color = C(1, 0.82, 0, 1) }),
         clock = Text(12, { color = C(1, 1, 1, 1) }),
         coords = Text(10, { color = C(1, 1, 1, 1) }),
+        -- frame rate and latency: which values, which latency (world or
+        -- home), labels and their color, values colored by how good they
+        -- are, the separator and its color, seconds between updates
+        perf = Text(11, { color = C(1, 1, 1, 1), fps = true, ms = true, latency = "world",
+            labels = true, labelColor = C(0.96, 0.72, 0.32, 1), quality = false,
+            separator = " | ", sepColor = C(0.6, 0.6, 0.6, 1), interval = 1 }),
     },
     -- other addons' minimap buttons (LibDBIcon): flat look, and the ones
     -- moved into the addon menu ([name] = true); hover: only on hover (Clean
@@ -91,6 +99,9 @@ ns.defaults = {
     -- "Unlock icons" leaves them alone); size: % of LibDBIcon's
     buttons = { size = 100, flat = true, border = false, borderCorners = 0, borderSize = 1, hover = false, lock = false, menu = {} },
 }
+
+-- the frame rate text has no art of its own: no plate by default
+ns.defaults.elements.perf.look = "blizzard"
 
 -- Icons unlocked (dragged on the map): for this session only, every login
 -- starts locked

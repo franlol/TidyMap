@@ -22,6 +22,7 @@ Core.lua
 Map.lua
 Position.lua
 Elements.lua
+Performance.lua
 Icon.lua
 Buttons.lua
 Edit.lua
