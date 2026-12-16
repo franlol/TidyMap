@@ -10,8 +10,9 @@
 --   Addons   : other addons' minimap buttons: flat look, into the addon menu
 --   Visibility: Clean mode, each part shown / on hover / hidden, the whole
 --              map by situation
---   Map      : place and size, zoom, the minimap icon, language
---   Profiles : profile in use, new, copy, reset, delete
+--   Map      : place and size, zoom
+--   General  : the addon card (minimap icon, language)
+--   Profiles : profile in use, new, copy, reset, delete, export / import
 -- "Unlock icons" (header): drag icons on the map. "Move map": drag the map.
 -- Every change shows at once on the real minimap. Options that do not
 -- apply are greyed out, never hidden.
@@ -442,17 +443,22 @@ local function BuildMap(container)
     card:Add(UI.Slider(card, L["After"], 3, 60, 1, g, s, { sub = true,
         format = function(v) return ("%d s"):format(v) end,
         enableIf = Both(On, function() return ns.P.zoom.mode == "out" end) }))
-    card = page:Add(2, UI.Card(page.content, "TidyMap"))
-    card:Add(UI.Check(card, L["Minimap icon"], function() return not ns.db.icon.hide end, function(v)
-        ns.db.icon.hide = not v
-        ns.ApplyAll()
-    end))
-    card:Add(UI.Segmented(card, L["Language"], { { "enUS", "English" }, { "esES", "Español" } },
-        function() return ns.db.language or "enUS" end, function(v)
+
+    page:Layout()
+end
+
+-------------------------------------------------------------------------------
+-- General: the addon card (minimap icon, language)
+-------------------------------------------------------------------------------
+local function BuildGeneral(container)
+    local page = UI.Page(container, 2)
+    UI.AddonCard(page, 1, { minimap = ns.minimapButton, language = {
+        get = function() return ns.db.language or "enUS" end,
+        set = function(v)
             ns.SetLanguagePref(v)
             Rebuild()
-        end))
-
+        end,
+    } })
     page:Layout()
 end
 
@@ -570,6 +576,7 @@ local function Build()
     win:AddNav("icons", L["Icons"], BuildIcons)
     win:AddNav("addons", L["Addons"], BuildAddons)
     win:AddSection(L["SETTINGS"])
+    win:AddNav("general", L["General"], BuildGeneral)
     win:AddNav("profiles", L["Profiles"], BuildProfiles)
     UI.OnRefresh = function()
         win:SetSubtitle(L["Profile: %s"]:format(ns.profileName or ""))

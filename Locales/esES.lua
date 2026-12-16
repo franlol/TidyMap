@@ -162,7 +162,6 @@ ns.translations.esES = {
     ["Leave it"] = "Dejarlo",
     ["Zoom back out"] = "Volver a alejar",
     ["After"] = "Tras",
-    ["Minimap icon"] = "Icono en el minimapa",
     ["Language"] = "Idioma",
 
     -- Profiles
@@ -195,4 +194,6 @@ ns.translations.esES = {
     ["BUTTONS"] = "BOTONES",
     ["SETTINGS"] = "AJUSTES",
     ["This is not a %s profile."] = "Esto no es un perfil de %s.",
+    ["Addon"] = "Addon",
+    ["Minimap button"] = "Botón del minimapa",
 }
