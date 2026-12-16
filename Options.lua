@@ -28,6 +28,7 @@ UI.OnChange = function() UI.RefreshAll() end
 UI.Translate(L)
 
 local win
+local Build   -- builds it (below)
 
 -- getter / setter of a setting in the profile; every change is applied
 local function Bind(tbl, key)
@@ -402,20 +403,6 @@ end
 -------------------------------------------------------------------------------
 -- Map
 -------------------------------------------------------------------------------
-local function Rebuild()
-    -- the window is built again in the new language, same page and place
-    local current = win.current
-    local point, _, relPoint, x, y = win:GetPoint(1)
-    win:Hide()
-    win = nil
-    wipe(UI.widgets)
-    wipe(UI.pages)
-    ns.ToggleOptions()
-    win:ClearAllPoints()
-    win:SetPoint(point, UIParent, relPoint, x, y)
-    win:Select(current)
-end
-
 local function BuildMap(container)
     local page = UI.Page(container, 2)
 
@@ -456,7 +443,7 @@ local function BuildGeneral(container)
         get = function() return ns.db.language or "enUS" end,
         set = function(v)
             ns.SetLanguagePref(v)
-            Rebuild()
+            UI.Rebuild(win, Build)
         end,
     } })
     page:Layout()
@@ -555,7 +542,7 @@ end
 -------------------------------------------------------------------------------
 -- Window
 -------------------------------------------------------------------------------
-local function Build()
+function Build()
     win = UI.Window({ name = "TidyMapOptions", title = "TidyMap", version = ns.version,
         logo = "Interface\\AddOns\\TidyMap\\Media\\Icon", width = 640, height = 470, navWidth = 110 })
     -- closing the window ends "Move map" and "Unlock icons" (their boxes
@@ -598,6 +585,7 @@ local function Build()
         UI.RefreshAll()
     end, function() return ns.movingMap end, L["Drag the map anywhere on the screen. The mouse wheel over it changes its size."])
     win:Select("look")
+    return win
 end
 
 function ns.ToggleOptions()
