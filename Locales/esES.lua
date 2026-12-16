@@ -167,16 +167,28 @@ ns.translations.esES = {
 
     -- Profiles
     ["This character"] = "Este personaje",
-    ["Several characters can share a profile."] = "Varios personajes pueden compartir un perfil.",
     ["Profile in use"] = "Perfil en uso",
     ["New profile"] = "Nuevo perfil",
-    ["Manage"] = "Gestionar",
     ["Copy from"] = "Copiar de",
     ["Copy"] = "Copiar",
     ["This replaces every setting of the profile in use. Continue?"] =
-        "Esto reemplaza todos los ajustes del perfil en uso. ¿Continuar?",
+        "Esto sustituye toda la configuración del perfil en uso. ¿Continuar?",
     ["Reset this profile"] = "Restablecer este perfil",
     ["Delete profile"] = "Borrar perfil",
     ["Delete the profile \"%s\"?"] = "¿Borrar el perfil \"%s\"?",
     ["Delete"] = "Borrar",
+    -- LibFlatyUI texts
+    ["Each character uses one profile. Several characters can share it."] = "Cada personaje usa un perfil. Varios personajes pueden compartirlo.",
+    ["Type a name and press Enter: a new profile with the default settings."] = "Escribe un nombre y pulsa Intro: un perfil nuevo con la configuración por defecto.",
+    ["Copy and reset"] = "Copiar y restablecer",
+    ["Share"] = "Compartir",
+    ["Export this profile as text, or paste one to import it."] = "Exporta este perfil como texto, o pega uno para importarlo.",
+    ["Export"] = "Exportar",
+    ["Import"] = "Importar",
+    ["Copied to the box: press Ctrl+C."] = "Copiado en el cuadro: pulsa Ctrl+C.",
+    ["Profile imported."] = "Perfil importado.",
+    ["The text is damaged."] = "El texto está dañado.",
+    ["Press a key"] = "Pulsa una tecla",
+    ["Not bound"] = "Sin asignar",
+    ["This is not a %s profile."] = "Esto no es un perfil de %s.",
 }

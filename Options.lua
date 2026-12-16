@@ -23,9 +23,8 @@ local L = ns.L
 local UI = LibStub("LibFlatyUI-1.0"):New({ accent = ns.ACCENT })
 ns.UI = UI   -- (Position.lua: the arrows around the map's box)
 UI.OnChange = function() UI.RefreshAll() end
-local STRINGS = { confirm = "Click again to confirm", search = "Search...", accept = "Accept",
-    cancel = "Cancel", reset = "Reset", none = "None" }
-UI.strings = setmetatable({}, { __index = function(_, key) return L[STRINGS[key]] end })
+-- texts the library shows on its own, in the active language
+UI.Translate(L)
 
 local win
 
@@ -533,56 +532,17 @@ end
 -------------------------------------------------------------------------------
 -- Profiles
 -------------------------------------------------------------------------------
-local function ProfileList(othersOnly)
-    local out = {}
-    for _, name in ipairs(ns.ProfileNames()) do
-        if not othersOnly or name ~= ns.profileName then out[#out + 1] = { name, name } end
-    end
-    return out
-end
-
 local function BuildProfiles(container)
     local page = UI.Page(container, 2)
-
-    local card = page:Add(1, UI.Card(page.content, L["This character"],
-        L["Several characters can share a profile."]))
-    card:Add(UI.Dropdown(card, L["Profile in use"], function() return ProfileList(false) end,
-        function() return ns.profileName end, function(v) ns.UseProfile(v) UI.RefreshAll() end))
-    local newName = ""
-    card:Add(UI.Input(card, L["New profile"], function() return newName end, function(v)
-        v = strtrim(v or "")
-        if v == "" then return end
-        ns.UseProfile(v)
-        newName = ""
-        UI.RefreshAll()
-    end))
-
-    card = page:Add(2, UI.Card(page.content, L["Manage"]))
-    local hasOthers = function() return #ProfileList(true) > 0 end
-    card:Add(UI.Buttons(card, {
-        { L["Copy from"] .. "...", function(self)
-            UI.Menu(self, ProfileList(true), function(name)
-                UI.Dialog(L["This replaces every setting of the profile in use. Continue?"], L["Copy"], function()
-                    ns.CopyProfile(name)
-                    UI.RefreshAll()
-                end)
-            end)
-        end },
-    }, { enableIf = hasOthers }))
-    card:Add(UI.Buttons(card, {
-        { L["Reset this profile"], function() ns.ResetProfile() UI.RefreshAll() end, "danger", confirm = true },
-    }))
-    card:Add(UI.Buttons(card, {
-        { L["Delete profile"] .. "...", function(self)
-            UI.Menu(self, ProfileList(true), function(name)
-                UI.Dialog(L["Delete the profile \"%s\"?"]:format(name), L["Delete"], function()
-                    ns.DeleteProfile(name)
-                    UI.RefreshAll()
-                end)
-            end)
-        end, "danger" },
-    }, { enableIf = hasOthers }))
-
+    UI.ProfileCards(page, {
+        names = ns.ProfileNames,
+        current = function() return ns.profileName end,
+        use = ns.UseProfile,
+        copy = ns.CopyProfile,
+        reset = ns.ResetProfile,
+        delete = ns.DeleteProfile,
+        share = { tag = "TIDYMAP1", name = "TidyMap", get = function() return ns.P end, set = ns.ReplaceProfile },
+    })
     page:Layout()
 end
 

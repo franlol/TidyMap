@@ -12,7 +12,7 @@ A clean, shaped minimap for WoW Forever.
 - Clean mode: icons only with the mouse over the map
 - Move and resize the map anywhere
 - Tidy addon buttons: flat, sized, or into the addon menu
-- Profiles, English and Spanish
+- Profiles with export / import, English and Spanish
 
 ![Options](screenshots/options.png)
 
