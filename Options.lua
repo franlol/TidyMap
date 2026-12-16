@@ -528,13 +528,8 @@ end
 local function BuildProfiles(container)
     local page = UI.Page(container, 2)
     UI.ProfileCards(page, {
-        names = ns.ProfileNames,
-        current = function() return ns.profileName end,
-        use = ns.UseProfile,
-        copy = ns.CopyProfile,
-        reset = ns.ResetProfile,
-        delete = ns.DeleteProfile,
-        share = { tag = "TIDYMAP1", name = "TidyMap", get = function() return ns.P end, set = ns.ReplaceProfile },
+        store = ns.profiles,
+        share = { tag = "TIDYMAP1", name = "TidyMap" },
     })
     page:Layout()
 end
