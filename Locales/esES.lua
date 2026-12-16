@@ -190,5 +190,9 @@ ns.translations.esES = {
     ["The text is damaged."] = "El texto está dañado.",
     ["Press a key"] = "Pulsa una tecla",
     ["Not bound"] = "Sin asignar",
+    -- options navigation
+    ["MAP"] = "MAPA",
+    ["BUTTONS"] = "BOTONES",
+    ["SETTINGS"] = "AJUSTES",
     ["This is not a %s profile."] = "Esto no es un perfil de %s.",
 }
